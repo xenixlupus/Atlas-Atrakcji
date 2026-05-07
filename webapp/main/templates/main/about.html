@@ -1,0 +1,23 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}O serwisie{% endblock %}
+
+{% block content %}
+    <section class="content-section content-section--narrow">
+        <span class="section-badge">O projekcie</span>
+        <h1>Ten szablon stał się bazą pod przewodnik o krajach i atrakcjach.</h1>
+        <p class="section-intro">
+            Na razie serwis działa jako estetyczny prototyp treści. Kolejny krok to dołożenie zdjęć,
+            szczegółowych podstron krajów albo panelu admina do zarządzania atrakcjami z poziomu Django.
+        </p>
+
+        <div class="reason-list">
+            {% for reason in reasons %}
+                <article class="reason-card">
+                    <i class="fa-solid fa-check"></i>
+                    <span>{{ reason }}</span>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

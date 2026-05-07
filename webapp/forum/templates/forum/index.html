@@ -1,0 +1,23 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}Aktualności{% endblock %}
+
+{% block content %}
+    <section class="content-section content-section--narrow">
+        <span class="section-badge">Nowy dział</span>
+        <h1>Aktualności o atrakcjach turystycznych zrobimy osobno.</h1>
+        <p class="section-intro">
+            Ten dział będzie przeznaczony na krótkie wiadomości o nowościach w konkretnych miejscach:
+            zmianach godzin otwarcia, sezonowych wydarzeniach, remontach albo nowych trasach zwiedzania.
+        </p>
+
+        <div class="reason-list">
+            {% for section in planned_sections %}
+                <article class="reason-card">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>{{ section }}</span>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

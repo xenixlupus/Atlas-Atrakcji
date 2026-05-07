@@ -1,0 +1,19 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}Usuń post{% endblock %}
+
+{% block content %}
+    <section class="content-section content-section--narrow">
+        <div class="country-card country-card--large">
+            <span class="section-badge">Usuwanie posta</span>
+            <h1 class="mt-3">{{ article.title }}</h1>
+            <p>Ta operacja jest nieodwracalna. Jeśli usuniesz wpis, zniknie też z forum.</p>
+
+            <form method="post" class="mt-4 d-flex gap-2 flex-wrap">
+                {% csrf_token %}
+                <a href="/forum/{{ article.id }}" class="btn btn-outline-dark">Wróć</a>
+                <button class="btn btn-danger" type="submit">Tak, usuń post</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

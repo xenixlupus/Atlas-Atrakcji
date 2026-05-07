@@ -1,0 +1,7 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}Dodaj post{% endblock %}
+
+{% block content %}
+    {% include 'news/partials/article_form.html' with heading='Dodaj nowy post' submit_label='Publikuj post' %}
+{% endblock %}

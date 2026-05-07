@@ -1,0 +1,7 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}Edytuj post{% endblock %}
+
+{% block content %}
+    {% include 'news/partials/article_form.html' with heading='Edytuj post' submit_label='Zapisz zmiany' %}
+{% endblock %}

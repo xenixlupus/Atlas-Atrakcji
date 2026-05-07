@@ -1,0 +1,99 @@
+<section class="content-section content-section--narrow">
+    <span class="section-badge">Formularz forum</span>
+    <div class="country-card country-card--large mt-3">
+        <h1>{{ heading }}</h1>
+        <p>Dodaj temat, zdjęcie w tle oraz przypisz post do kraju i konkretnej atrakcji.</p>
+
+        <form method="post" enctype="multipart/form-data" class="form d-flex flex-column gap-3 mt-4">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger mb-0">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div>
+                <label for="{{ form.title.id_for_label }}" class="form-label">Temat</label>
+                {{ form.title }}
+                {% if form.title.errors %}<div class="text-danger mt-1">{{ form.title.errors }}</div>{% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.excerpt.id_for_label }}" class="form-label">Krótki opis</label>
+                {{ form.excerpt }}
+                {% if form.excerpt.errors %}<div class="text-danger mt-1">{{ form.excerpt.errors }}</div>{% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.body.id_for_label }}" class="form-label">Treść posta</label>
+                {{ form.body }}
+                {% if form.body.errors %}<div class="text-danger mt-1">{{ form.body.errors }}</div>{% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.wallpaper.id_for_label }}" class="form-label">Zdjęcie jako tapeta</label>
+                {{ form.wallpaper }}
+                {% if form.wallpaper.errors %}<div class="text-danger mt-1">{{ form.wallpaper.errors }}</div>{% endif %}
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="{{ form.country.id_for_label }}" class="form-label">Kraj</label>
+                    {{ form.country }}
+                    {% if form.country.errors %}<div class="text-danger mt-1">{{ form.country.errors }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="{{ form.attraction.id_for_label }}" class="form-label">Atrakcja</label>
+                    {{ form.attraction }}
+                    {% if form.attraction.errors %}<div class="text-danger mt-1">{{ form.attraction.errors }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-dark" type="submit">{{ submit_label }}</button>
+                <a href="/forum/" class="btn btn-outline-dark">Wróć do forum</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const countrySelect = document.getElementById('id_country');
+        const attractionSelect = document.getElementById('id_attraction');
+
+        if (!countrySelect || !attractionSelect) {
+            return;
+        }
+
+        const options = Array.from(attractionSelect.options).map((option) => ({
+            value: option.value,
+            label: option.textContent,
+            countryId: option.dataset.countryId || '',
+            selected: option.selected,
+        }));
+
+        const syncAttractions = () => {
+            const selectedCountry = countrySelect.value;
+            const selectedAttraction = attractionSelect.value;
+
+            attractionSelect.innerHTML = '';
+
+            options
+                .filter((option) => option.value === '' || option.countryId === selectedCountry)
+                .forEach((option) => {
+                    const element = document.createElement('option');
+                    element.value = option.value;
+                    element.textContent = option.label;
+                    if (option.value === selectedAttraction) {
+                        element.selected = true;
+                    }
+                    attractionSelect.appendChild(element);
+                });
+        };
+
+        syncAttractions();
+        countrySelect.addEventListener('change', syncAttractions);
+    });
+</script>

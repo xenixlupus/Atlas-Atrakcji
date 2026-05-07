@@ -1,0 +1,86 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}Atlas atrakcji{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="hero-copy">
+            <span class="section-badge">Przewodnik startowy</span>
+            <h1>Wybierz kontynent, potem kraj i dopiero konkretne atrakcje.</h1>
+            <p>
+                Katalog został rozszerzony o więcej krajów i podzielony na kontynenty. Dzięki temu łatwiej
+                przejść od szerokiego kierunku podróży do szczegółowych miejsc, które dodamy w kolejnym etapie.
+            </p>
+            <div class="hero-actions">
+                <a href="/kraje" class="btn btn-dark btn-lg">Przeglądaj katalog</a>
+                <a href="/about" class="btn btn-outline-dark btn-lg">Jak działa serwis</a>
+            </div>
+        </div>
+
+        <div class="spotlight-card">
+            <div class="spotlight-card__label">Kierunek startowy</div>
+            <h2>{{ featured_country.name }}</h2>
+            <p>{{ featured_country.tagline }}</p>
+            <div class="spotlight-meta">
+                <span>{{ featured_country.continent }}</span>
+                <span>Najlepiej: {{ featured_country.best_time }}</span>
+            </div>
+            <ul class="spotlight-list">
+                {% if featured_country.attractions %}
+                            {% for attraction in featured_country.attractions %}
+                                <li>
+                                    <a class="attraction-link attraction-link--light" href="/kraje/{{ featured_country.slug }}/atrakcje/{{ attraction.slug }}">{{ attraction.name }}</a>
+                                    {% if attraction.description %} – {{ attraction.description }}{% endif %}
+                                </li>
+                            {% endfor %}
+                {% else %}
+                    <li>Atrakcje dla tego kraju dodamy w następnym kroku.</li>
+                {% endif %}
+            </ul>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        {% for stat in stats %}
+            <article class="stat-card">
+                <strong>{{ stat.value }}</strong>
+                <span>{{ stat.label }}</span>
+            </article>
+        {% endfor %}
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-badge">Na start</span>
+                <h2>Pierwsze kraje w katalogu</h2>
+            </div>
+            <a href="/kraje" class="text-link">Zobacz pełny podział</a>
+        </div>
+
+        <div class="country-grid">
+            {% for country in countries %}
+                <article class="country-card">
+                    <div class="country-card__top">
+                        <span class="country-card__continent">{{ country.continent }}</span>
+                        <span class="country-card__season">{{ country.best_time }}</span>
+                    </div>
+                    <h3>{{ country.name }}</h3>
+                    <p>{{ country.tagline }}</p>
+                    {% if country.attractions %}
+                        <ul class="attraction-list">
+                            {% for attraction in country.attractions %}
+                                <li>
+                                    <a class="attraction-link" href="/kraje/{{ country.slug }}/atrakcje/{{ attraction.slug }}">{{ attraction.name }}</a>
+                                    {% if attraction.description %} – {{ attraction.description }}{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="empty-copy">Atrakcje dla tego kraju dodamy w następnym kroku.</p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

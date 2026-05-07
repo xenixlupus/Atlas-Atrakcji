@@ -1,0 +1,50 @@
+{% load sidebar_links %}
+
+{% get_links as links %}
+
+<aside class="sidebar-panel">
+    <div>
+        <a href="/" class="brand-mark text-decoration-none">
+            <span class="brand-mark__icon"><i class="fa-solid fa-compass"></i></span>
+            <div>
+                <span class="brand-mark__eyebrow">travel showcase</span>
+                <span class="brand-mark__title">Atlas atrakcji</span>
+            </div>
+        </a>
+
+        <div class="sidebar-copy">
+            Odkrywaj kraje przez najciekawsze miejsca, klimaty i pomysły na pierwszy wyjazd.
+        </div>
+
+        <nav class="sidebar-nav">
+            {% for link in links %}
+                <a href="{{ link.href }}" class="sidebar-link {% if request.path == link.href %}is-active{% endif %}">
+                    <i class="fa-solid {{ link.icon }}"></i>
+                    <span>{{ link.name }}</span>
+                </a>
+            {% endfor %}
+        </nav>
+    </div>
+
+    <div class="sidebar-footer">
+        {% if request.user.is_authenticated %}
+            <div class="account-card">
+                <div class="account-card__label">Zalogowano jako</div>
+                <strong>{{ request.user.username }}</strong>
+            </div>
+            <form method="POST" action="/logout">
+                {% csrf_token %}
+                <button class="btn btn-light w-100" type="submit">Wyloguj</button>
+            </form>
+        {% else %}
+            <div class="account-card">
+                <div class="account-card__label">Masz konto?</div>
+                <strong>Zapisz ulubione kierunki</strong>
+            </div>
+            <div class="d-grid gap-2">
+                <a class="btn btn-light" href="/login">Logowanie</a>
+                <a class="btn btn-outline-light" href="/register">Rejestracja</a>
+            </div>
+        {% endif %}
+    </div>
+</aside>

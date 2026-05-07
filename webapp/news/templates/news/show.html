@@ -1,0 +1,40 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+    <section class="content-section content-section--narrow">
+        <div class="news-card news-card--detail">
+            <div class="news-card__cover">
+                {% if article.wallpaper %}
+                    <img src="{{ article.wallpaper.url }}" alt="{{ article.title }}">
+                {% else %}
+                    <div class="news-card__fallback"></div>
+                {% endif %}
+                <div class="news-card__overlay">
+                    <span class="section-badge">{{ article.country.name|default:"Bez kraju" }}</span>
+                    <h1>{{ article.title }}</h1>
+                    <p>{{ article.attraction.name|default:"Bez atrakcji" }}</p>
+                </div>
+            </div>
+
+            <div class="news-card__body">
+                <div class="news-card__meta">
+                    <span>Autor: {{ article.author.username|default:"Nieznany autor" }}</span>
+                    <span>{{ article.published_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                <p>{{ article.excerpt }}</p>
+                <div class="news-article-body">
+                    {{ article.body|linebreaks }}
+                </div>
+
+                {% if request.user == article.author %}
+                    <div class="d-flex gap-2 flex-wrap mt-4">
+                        <a href="/forum/{{ article.id }}/update" class="btn btn-dark">Edytuj</a>
+                        <a href="/forum/{{ article.id }}/delete" class="btn btn-outline-danger">Usuń</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

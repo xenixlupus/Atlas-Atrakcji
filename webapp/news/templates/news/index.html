@@ -1,0 +1,82 @@
+{% extends 'main/layout/layout.html' %}
+
+{% block title %}Forum{% endblock %}
+
+{% block content %}
+    <section class="content-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-badge">Forum podróżnicze</span>
+                <h1>Dyskusje o krajach i atrakcjach</h1>
+            </div>
+            {% if request.user.is_authenticated %}
+                <a href="/forum/create" class="btn btn-dark">Dodaj post</a>
+            {% else %}
+                <a href="/login?next=/forum/create" class="btn btn-outline-dark">Zaloguj się, aby dodać post</a>
+            {% endif %}
+        </div>
+
+        <form method="get" class="country-card country-card--large mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label for="country" class="form-label">Kraj</label>
+                    <select name="country" id="country" class="form-select">
+                        <option value="">Wszystkie kraje</option>
+                        {% for country in countries %}
+                            <option value="{{ country.slug }}" {% if selected_country == country.slug %}selected{% endif %}>
+                                {{ country.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label for="attraction" class="form-label">Atrakcja</label>
+                    <select name="attraction" id="attraction" class="form-select">
+                        <option value="">Wszystkie atrakcje</option>
+                        {% for attraction in attractions %}
+                            <option value="{{ attraction.slug }}" {% if selected_attraction == attraction.slug %}selected{% endif %}>
+                                {{ attraction.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-dark">Filtruj</button>
+                </div>
+            </div>
+        </form>
+
+        {% if news %}
+            <div class="country-grid">
+                {% for article in news %}
+                    <article class="news-card">
+                        <a href="/forum/{{ article.id }}" class="news-card__cover text-decoration-none">
+                            {% if article.wallpaper %}
+                                <img src="{{ article.wallpaper.url }}" alt="{{ article.title }}">
+                            {% else %}
+                                <div class="news-card__fallback"></div>
+                            {% endif %}
+                            <div class="news-card__overlay">
+                                <span class="section-badge">{{ article.country.name|default:"Bez kraju" }}</span>
+                                <h2>{{ article.title }}</h2>
+                                <p>{{ article.attraction.name|default:"Bez atrakcji" }}</p>
+                            </div>
+                        </a>
+                        <div class="news-card__body">
+                            <p>{{ article.excerpt }}</p>
+                            <div class="news-card__meta">
+                                <span>{{ article.author.username|default:"Nieznany autor" }}</span>
+                                <span>{{ article.published_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="country-card country-card--large">
+                <h2>Brak postów dla wybranego filtra</h2>
+                <p>Spróbuj zmienić filtr albo dodaj pierwszy temat po zalogowaniu.</p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

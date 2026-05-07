@@ -1,0 +1,39 @@
+{% extends 'main/layout/clean_layout.html' %}
+
+{% block title %}Logowanie{% endblock %}
+
+{% block content %}
+    <div class="content-section content-section--narrow">
+        <span class="section-badge">Konto użytkownika</span>
+        <div class="country-card country-card--large mt-3">
+            <h1>Logowanie</h1>
+            <p>Zaloguj się, aby później rozbudować serwis o zapisane kierunki i własne listy atrakcji.</p>
+
+            {% if messages %}
+                <div class="alert alert-danger" role="alert">
+                    <ul class="mb-0">
+                        {% for message in messages %}
+                            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/login" class="mt-4">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Nazwa użytkownika</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">Hasło</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-dark">Zaloguj się</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,815 @@
+:root {
+    --bg-main: #f7f3ea;
+    --bg-panel: linear-gradient(180deg, #134e4a 0%, #0f2f35 100%);
+    --bg-card: rgba(255, 255, 255, 0.78);
+    --text-main: #11212d;
+    --text-muted: #4d6474;
+    --accent: #d97706;
+    --accent-soft: #f6d7ad;
+    --line: rgba(17, 33, 45, 0.12);
+    --shadow: 0 24px 60px rgba(17, 33, 45, 0.12);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, rgba(217, 119, 6, 0.18), transparent 28%),
+        linear-gradient(180deg, #fcfaf5 0%, var(--bg-main) 100%);
+    color: var(--text-main);
+    font-family: "Manrope", sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", serif;
+    letter-spacing: -0.03em;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    background: var(--bg-panel);
+    color: #f8fafc;
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+}
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: inherit;
+}
+
+.brand-mark__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 1.25rem;
+}
+
+.brand-mark__eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    opacity: 0.72;
+}
+
+.brand-mark__title {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.sidebar-copy {
+    margin: 1.5rem 0 2rem;
+    color: rgba(248, 250, 252, 0.78);
+    line-height: 1.65;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+    color: #f8fafc;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.sidebar-footer {
+    display: grid;
+    gap: 1rem;
+}
+
+.account-card {
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.account-card__label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 0.35rem;
+}
+
+.app-main {
+    min-width: 0;
+}
+
+.hero-section,
+.stats-grid,
+.country-grid,
+.reason-list {
+    animation: fade-up 0.6s ease both;
+}
+
+.hero-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.hero-copy,
+.spotlight-card,
+.country-card,
+.stat-card,
+.reason-card {
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.hero-copy {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem;
+    border-radius: 2rem;
+    background:
+        linear-gradient(145deg, rgba(255, 248, 235, 0.72), rgba(255, 255, 255, 0.5)),
+        url("/static/home_page.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-copy h1 {
+    margin: 0.6rem 0 1rem;
+    font-size: clamp(2.5rem, 4vw, 4.8rem);
+}
+
+.hero-copy p,
+.section-intro,
+.country-card p,
+.spotlight-card p {
+    color: var(--text-muted);
+    line-height: 1.75;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+}
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: #8a4b08;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.spotlight-card {
+    padding: 2rem;
+    border-radius: 2rem;
+    background: linear-gradient(160deg, #173f47 0%, #22565e 100%);
+    color: #f8fafc;
+}
+
+.spotlight-card__label,
+.country-card__continent,
+.country-card__season,
+.spotlight-meta {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+.spotlight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    color: rgba(248, 250, 252, 0.78);
+}
+
+.spotlight-list,
+.attraction-list {
+    margin: 1.5rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.spotlight-list li,
+.attraction-list li {
+    margin-bottom: 0.7rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: var(--bg-card);
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 2rem;
+}
+
+.stat-card span {
+    color: var(--text-muted);
+}
+
+.content-section {
+    margin-top: 2rem;
+}
+
+.content-section--narrow {
+    max-width: 900px;
+}
+
+.continent-stack {
+    display: grid;
+    gap: 2rem;
+}
+
+.continent-section {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.continent-count,
+.empty-copy {
+    color: var(--text-muted);
+}
+
+.attraction-link {
+    color: var(--text-main);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(17, 33, 45, 0.25);
+}
+
+.attraction-link:hover {
+    color: var(--accent);
+}
+
+.attraction-link--light {
+    color: #fff;
+    border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+.detail-facts,
+.detail-stack {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.attraction-hero-media {
+    margin-top: 1.5rem;
+    border-radius: 1.7rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.attraction-hero-media--portrait {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+    background: linear-gradient(180deg, rgba(201, 233, 247, 0.9), rgba(255, 255, 255, 0.95));
+}
+
+.attraction-hero-media img {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 42vw, 460px);
+    object-fit: cover;
+    object-position: center;
+}
+
+.attraction-hero-media__image--eiffel {
+    width: min(420px, 100%);
+    max-width: 100%;
+    height: clamp(480px, 68vw, 820px);
+    object-fit: contain;
+    object-position: center top;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h1,
+.section-heading h2 {
+    margin: 0.6rem 0 0;
+}
+
+.text-link {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.country-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.continent-section--cards {
+    gap: 1.5rem;
+}
+
+.travel-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.travel-card {
+    --travel-accent: #ad7d52;
+    --travel-cover:
+        linear-gradient(135deg, rgba(13, 110, 253, 0.6), rgba(17, 33, 45, 0.2)),
+        linear-gradient(160deg, #cedfe8 0%, #f4ede2 100%);
+    position: relative;
+    overflow: hidden;
+    min-height: 460px;
+    border-radius: 1.35rem;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 13px 10px -7px rgba(0, 0, 0, 0.12);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0, 1), box-shadow 0.35s ease;
+}
+
+.travel-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 30px 18px -8px rgba(0, 0, 0, 0.14);
+}
+
+.travel-card__meta {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1rem 0;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.travel-card:hover .travel-card__meta {
+    opacity: 1;
+}
+
+.travel-card__icon,
+.travel-card__season {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.travel-card__icon svg,
+.travel-card__season svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+}
+
+.travel-card__season {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--travel-accent) 76%, white);
+}
+
+.travel-card__cover,
+.travel-card__overlay {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 235px;
+    border-radius: 1.35rem 1.35rem 0 0;
+}
+
+.travel-card__cover {
+    background: var(--travel-cover);
+    background-size: cover;
+    background-position: center;
+    transition: height 0.25s ease-out, opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.travel-card__overlay {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.68)),
+        var(--travel-cover);
+    opacity: 0;
+    transition: opacity 0.25s ease-out, height 0.25s ease-out;
+}
+
+.travel-card:hover .travel-card__cover,
+.travel-card:hover .travel-card__overlay {
+    height: 100%;
+}
+
+.travel-card:hover .travel-card__overlay {
+    opacity: 0.28;
+}
+
+.travel-card__body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 460px;
+    padding: 260px 1.45rem 1.5rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0 235px, #fff 235px 100%);
+    transition: background-color 0.25s ease;
+}
+
+.travel-card:hover .travel-card__body {
+    background: transparent;
+}
+
+.travel-card__continent {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7d8791;
+}
+
+.travel-card__body h3 {
+    margin: 0.6rem 0 0.8rem;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.travel-card__body p {
+    margin: 0;
+}
+
+.travel-card__list {
+    margin: 1.15rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.travel-card__list li {
+    margin-bottom: 0.55rem;
+    color: var(--text-main);
+}
+
+.travel-card .empty-copy {
+    margin-top: 1rem;
+}
+
+.travel-card--italy {
+    --travel-accent: #d97706;
+    --travel-cover:
+        linear-gradient(145deg, rgba(170, 41, 24, 0.2), rgba(17, 33, 45, 0.12)),
+        url("/static/kraje_obrazy/italy.jpg"),
+        linear-gradient(135deg, #c9d68a 0%, #f5c27f 52%, #c66b4e 100%);
+}
+
+.travel-card--france {
+    --travel-accent: #c58e62;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(15, 47, 53, 0.34)),
+        url("/static/kraje_obrazy/france.jpg"),
+        linear-gradient(140deg, #b8d0e5 0%, #f0e1d2 45%, #7a8faf 100%);
+}
+
+.travel-card--spain {
+    --travel-accent: #d97706;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(124, 45, 18, 0.22)),
+        url("/static/kraje_obrazy/spain.jpg"),
+        linear-gradient(135deg, #f7c64f 0%, #ef8a34 55%, #c53d2f 100%);
+}
+
+.travel-card--greece {
+    --travel-accent: #4d87c7;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(15, 47, 53, 0.16)),
+        url("/static/kraje_obrazy/greece.jpg"),
+        linear-gradient(135deg, #a8d5f0 0%, #f9f6ef 52%, #6b88c3 100%);
+}
+
+.travel-card--iceland {
+    --travel-accent: #6b7db5;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(17, 33, 45, 0.3)),
+        url("/static/kraje_obrazy/iceland.jpg"),
+        linear-gradient(135deg, #c7d8eb 0%, #9bb4c8 40%, #3e4957 100%);
+}
+
+.travel-card--norway {
+    --travel-accent: #af5c5c;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.18)),
+        url("/static/kraje_obrazy/norway.jpg"),
+        linear-gradient(135deg, #b4ced0 0%, #688ea0 45%, #23445c 100%);
+}
+
+.travel-card--japan {
+    --travel-accent: #c95a6b;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(76, 5, 25, 0.16)),
+        linear-gradient(135deg, #f8e3eb 0%, #d6b2c6 50%, #6f7ca6 100%);
+}
+
+.travel-card--thailand {
+    --travel-accent: #d97706;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(17, 33, 45, 0.16)),
+        linear-gradient(135deg, #aee0d2 0%, #ffd089 52%, #ee8b62 100%);
+}
+
+.travel-card--indonesia {
+    --travel-accent: #b55b4a;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(17, 33, 45, 0.12)),
+        linear-gradient(135deg, #89c6b0 0%, #f0d58c 45%, #d06a4a 100%);
+}
+
+.travel-card--china {
+    --travel-accent: #ca6d4e;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(82, 24, 24, 0.18)),
+        linear-gradient(135deg, #f6d09f 0%, #d9855b 48%, #8b2f2f 100%);
+}
+
+.travel-card--united-arab-emirates {
+    --travel-accent: #c79247;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.12)),
+        linear-gradient(135deg, #efd8a2 0%, #d5b37b 45%, #94765a 100%);
+}
+
+.travel-card--morocco {
+    --travel-accent: #bd6a46;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(17, 33, 45, 0.14)),
+        linear-gradient(135deg, #d9985e 0%, #c85d3d 48%, #7b3d2f 100%);
+}
+
+.travel-card--egypt {
+    --travel-accent: #c9a04c;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.08)),
+        linear-gradient(135deg, #f1db9c 0%, #ddbb72 48%, #b7884e 100%);
+}
+
+.travel-card--south-africa {
+    --travel-accent: #9f6c3e;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.18)),
+        linear-gradient(135deg, #a5c96e 0%, #dfb067 42%, #99593f 100%);
+}
+
+.travel-card--usa {
+    --travel-accent: #5f7bc2;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.18)),
+        linear-gradient(135deg, #9fc2f1 0%, #f0d5bd 45%, #d26a61 100%);
+}
+
+.travel-card--mexico {
+    --travel-accent: #5d8f5a;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(17, 33, 45, 0.1)),
+        linear-gradient(135deg, #c2d57d 0%, #f1d07d 48%, #c2624d 100%);
+}
+
+.travel-card--brazil {
+    --travel-accent: #6f9a4d;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(17, 33, 45, 0.16)),
+        linear-gradient(135deg, #7bbd8c 0%, #efd067 46%, #3b7e6a 100%);
+}
+
+.travel-card--peru {
+    --travel-accent: #b15b4c;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.16)),
+        linear-gradient(135deg, #d8b06a 0%, #b8644d 46%, #6a4736 100%);
+}
+
+.travel-card--australia {
+    --travel-accent: #be7446;
+    --travel-cover:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(17, 33, 45, 0.18)),
+        linear-gradient(135deg, #8fc6d8 0%, #f4c57b 48%, #d86d4c 100%);
+}
+
+.country-card {
+    padding: 1.7rem;
+    border-radius: 1.7rem;
+    background: var(--bg-card);
+}
+
+.country-card--france {
+    background: var(--bg-card);
+}
+
+.country-card--large h2,
+.country-card h3 {
+    margin-top: 0.9rem;
+}
+
+.country-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.reason-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.reason-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 1.25rem;
+    background: var(--bg-card);
+}
+
+.reason-card i {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.news-card {
+    overflow: hidden;
+    border-radius: 1.7rem;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.news-card--detail {
+    max-width: 100%;
+}
+
+.news-card__cover {
+    position: relative;
+    display: block;
+    min-height: 280px;
+    background: linear-gradient(140deg, #1b4d56 0%, #d97706 100%);
+}
+
+.news-card__cover img,
+.news-card__fallback {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-card__fallback {
+    background:
+        linear-gradient(145deg, rgba(17, 33, 45, 0.2), rgba(17, 33, 45, 0.05)),
+        linear-gradient(140deg, #20545b 0%, #df8d1f 100%);
+}
+
+.news-card__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 0.7rem;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, rgba(17, 33, 45, 0.08) 0%, rgba(17, 33, 45, 0.74) 100%);
+    color: #fff;
+}
+
+.news-card__overlay h1,
+.news-card__overlay h2,
+.news-card__overlay p {
+    margin: 0;
+    color: inherit;
+}
+
+.news-card__body {
+    padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.news-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.news-article-body p:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1200px) {
+    .hero-section,
+    .country-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-panel {
+        position: static;
+        min-height: auto;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-copy,
+    .spotlight-card,
+    .country-card {
+        padding: 1.4rem;
+        border-radius: 1.25rem;
+    }
+
+    .travel-card {
+        min-height: 420px;
+    }
+
+    .travel-card__cover,
+    .travel-card__overlay {
+        height: 210px;
+    }
+
+    .travel-card__body {
+        min-height: 420px;
+        padding: 232px 1.2rem 1.3rem;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+}
